@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — Help Center | RentHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-premium.css">
+    <style>
+        .faq-hero { background: var(--bg-elevated); border-bottom: 1px solid var(--bg-border); padding: 80px 0 60px; text-align: center; position: relative; overflow: hidden; }
+        .faq-hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at center 20%, rgba(13,148,136,0.14) 0%, transparent 65%); pointer-events:none; }
+        .faq-wrap { max-width: 860px; margin: 0 auto; padding: 4rem 0 6rem; }
+        .faq-group { margin-bottom: 3rem; }
+        .faq-group h2 { font-size: 1.15rem; font-family: var(--font-display); color: var(--text-main); display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--bg-border); }
+        .faq-group h2 i { color: var(--primary-light); }
+        .accordion { border: 1px solid var(--card-border); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 0.75rem; transition: var(--transition); }
+        .accordion:hover { border-color: rgba(13,148,136,0.3); }
+        .acc-header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.5rem; cursor: pointer; background: var(--card-bg); transition: background 0.2s; user-select: none; }
+        .acc-header:hover { background: var(--bg-hover); }
+        .acc-header h3 { font-size: 0.92rem; font-weight: 700; color: var(--text-main); font-family: var(--font-display); line-height: 1.5; flex: 1; }
+        .acc-icon { font-size: 0.8rem; color: var(--text-muted); transition: transform 0.3s; flex-shrink: 0; margin-left: 1rem; }
+        .accordion.open .acc-icon { transform: rotate(180deg); color: var(--primary-light); }
+        .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s ease; background: var(--bg-elevated); }
+        .acc-body p { padding: 1.2rem 1.5rem; font-size: 0.88rem; color: var(--text-body); line-height: 1.75; }
+        .accordion.open .acc-body { max-height: 300px; }
+        .faq-cta { background: linear-gradient(135deg, rgba(13,148,136,0.15), rgba(99,102,241,0.1)); border: 1px solid rgba(13,148,136,0.25); border-radius: var(--radius-lg); padding: 3rem; text-align: center; margin-top: 2rem; }
+        .faq-cta h2 { color: var(--text-main); font-family: var(--font-display); margin-bottom: 0.75rem; }
+        .faq-cta p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                <div class="logo-text">
+                    <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                    <div class="logo-tagline">Why Buy When You Can Rent?</div>
+                </div>
+            </a>
+            <div class="nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Search items to rent..."></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="faq-hero">
+        <div class="container" style="position:relative; z-index:1;">
+            <div class="section-tag reveal-up">Help Center</div>
+            <h1 class="section-title reveal-up delay-1">Frequently Asked <span class="gradient-text">Questions</span></h1>
+            <p class="section-subtitle reveal-up delay-2" style="margin:0 auto;">Everything you need to know about renting and listing on RentHub.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="faq-wrap">
+            <!-- Renting -->
+            <div class="faq-group reveal-up">
+                <h2><i class="fas fa-shopping-bag"></i> Renting an Item</h2>
+
+                <div class="accordion open">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Koi bhi item kaise rent karein?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Browse page par jayein, apni pasand ka item select karein, dates choose karein aur "Rent Now" button press karein. Payment confirm hone ke baad aap owner se coordinate kar ke item receive kar sakte hain ya pickup arrange kar sakte hain.</p></div>
+                </div>
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Kya ID verification zaroori hai?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Haan, safety aur trust ke liye hum identity verification laazmi karte hain. Aap ko apna CNIC ya passport upload karna hoga pehli booking complete karne ke liye. Yeh process sirf 2 minutes leta hai.</p></div>
+                </div>
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Kya item deliver bhi ho sakta hai?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Delivery owner par depend karta hai — kuch owners free delivery offer karte hain, kuch charge karte hain. Item listing page par delivery availability aur fees clearly likhi hoti hain.</p></div>
+                </div>
+            </div>
+
+            <!-- Payments -->
+            <div class="faq-group reveal-up delay-1">
+                <h2><i class="fas fa-credit-card"></i> Payments and Security</h2>
+
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Security deposit kaise kaam karta hai?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Har item ka ek security deposit hota hai jo owner assign karta hai. Yeh deposit booking ke waqt hold kiya jata hai aur item safely wapas karne par foran refund ho jata hai — usually 24-48 ghante mein.</p></div>
+                </div>
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Kaun se payment methods accept hain?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Aap Debit/Credit Card, EasyPaisa, JazzCash, aur Direct Bank Transfer ke zariye payment kar sakte hain. Sab transactions encrypted aur fully secure hain.</p></div>
+                </div>
+            </div>
+
+            <!-- Listing -->
+            <div class="faq-group reveal-up delay-2">
+                <h2><i class="fas fa-plus-circle"></i> Listing Your Item</h2>
+
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Apna item list karna kitna mushkil hai?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Bilkul asaan! "List Item" page par jayein, item details, photos, price aur location fill karein. Submission ke baad hamari team 24 hours mein review karegi aur item live ho jayega.</p></div>
+                </div>
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Kya listing free hai?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Haan, RentHub par listing bilkul free hai. Hum sirf successful rental per ek chhoti si service fee lete hain — no upfront costs.</p></div>
+                </div>
+            </div>
+
+            <!-- Damages -->
+            <div class="faq-group reveal-up delay-3">
+                <h2><i class="fas fa-shield-halved"></i> Issues and Damages</h2>
+
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Agar item damage ho jaye to kya hoga?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Damage hone par foran hamari support team aur owner ko inform karein. Hamari dispute team damage assess karegi aur repair cost deposit se deduct ki jayegi. Normal wear and tear covered hota hai.</p></div>
+                </div>
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <h3>Agar owner booking cancel kar de?</h3>
+                        <i class="fas fa-chevron-down acc-icon"></i>
+                    </div>
+                    <div class="acc-body"><p>Agar owner booking cancel karta hai, to aap ko 100% refund foran mil jayega aur hum aap ko similar alternative items find karne mein help karein ge.</p></div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="faq-cta reveal-up">
+                <h2>Aur bhi sawalay hain?</h2>
+                <p>Agar yahan jawab nahi mila, hamari support team 2 ghante mein reply karti hai.</p>
+                <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-headset"></i> Contact Support</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="premium-footer" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 RentHub Platform. All rights reserved.</p>
+                <p class="footer-love">Made with <i class="fas fa-heart" style="color:#ef4444;"></i> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="float-wrap">
+        <button class="float-btn float-top" id="backToTop" style="display:none;"><i class="fas fa-chevron-up"></i></button>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="home-premium.js"></script>
+    <script>
+        function toggleAcc(header) {
+            const acc = header.parentElement;
+            const isOpen = acc.classList.contains('open');
+            document.querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
+            if (!isOpen) acc.classList.add('open');
+        }
+    </script>
+</body>
+</html>

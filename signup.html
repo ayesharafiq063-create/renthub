@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | RentHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-premium.css">
+</head>
+<body>
+    <div class="auth-wrap">
+        <div class="auth-card" style="max-width:480px;">
+            <div class="auth-logo">
+                <a href="index.html" class="logo" style="justify-content:center;">
+                    <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                    <div class="logo-text">
+                        <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                    </div>
+                </a>
+            </div>
+
+            <h2 class="auth-title">Join RentHub</h2>
+            <p class="auth-sub">Create your free account and start renting</p>
+
+            <button class="btn btn-ghost" style="width:100%; margin-bottom:0.75rem;">
+                <i class="fab fa-google" style="color:#ea4335;"></i> Continue with Google
+            </button>
+
+            <div class="auth-divider">or fill in details below</div>
+
+            <form onsubmit="event.preventDefault(); window.location.href='index.html';">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" placeholder="Ali" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" placeholder="Khan" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <div style="position:relative;">
+                        <i class="fas fa-envelope" style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.85rem;"></i>
+                        <input type="email" class="form-control" placeholder="you@example.com" style="padding-left:2.75rem;" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <div style="position:relative;">
+                        <i class="fas fa-phone" style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.85rem;"></i>
+                        <input type="tel" class="form-control" placeholder="03XX-XXXXXXX" style="padding-left:2.75rem;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div style="position:relative;">
+                        <i class="fas fa-lock" style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.85rem;"></i>
+                        <input type="password" class="form-control" placeholder="Min 8 characters" style="padding-left:2.75rem;" required>
+                    </div>
+                </div>
+
+                <!-- Account type -->
+                <div class="form-group">
+                    <label class="form-label">I want to</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                        <label style="display:flex; align-items:center; gap:0.6rem; background:var(--bg-elevated); border:1.5px solid var(--bg-border); border-radius:var(--radius-sm); padding:0.85rem; cursor:pointer; transition:all 0.2s;" id="renterLabel">
+                            <input type="radio" name="role" value="renter" checked style="accent-color:var(--primary);" onchange="toggleRole()">
+                            <span style="font-size:0.85rem; font-weight:700; color:var(--text-main);">Rent Items</span>
+                        </label>
+                        <label style="display:flex; align-items:center; gap:0.6rem; background:var(--bg-elevated); border:1.5px solid var(--bg-border); border-radius:var(--radius-sm); padding:0.85rem; cursor:pointer; transition:all 0.2s;" id="ownerLabel">
+                            <input type="radio" name="role" value="owner" style="accent-color:var(--primary);" onchange="toggleRole()">
+                            <span style="font-size:0.85rem; font-weight:700; color:var(--text-main);">List & Earn</span>
+                        </label>
+                    </div>
+                </div>
+
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1.25rem; line-height:1.6;">
+                    By creating an account you agree to our <a href="#" style="color:var(--primary-light);">Terms of Service</a> and <a href="#" style="color:var(--primary-light);">Privacy Policy</a>.
+                </p>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; padding:1rem; font-size:1rem;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <p class="auth-link">Already have an account? <a href="login.html">Login</a></p>
+            <p style="text-align:center; margin-top:0.5rem;"><a href="index.html" style="font-size:0.8rem; color:var(--text-muted);">Back to Home</a></p>
+        </div>
+    </div>
+    <script>
+        function toggleRole() {
+            const renter = document.querySelector('[value="renter"]').checked;
+            document.getElementById('renterLabel').style.borderColor = renter ? 'var(--primary)' : 'var(--bg-border)';
+            document.getElementById('ownerLabel').style.borderColor  = !renter ? 'var(--primary)' : 'var(--bg-border)';
+        }
+        toggleRole();
+    </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | RentHub Professional</title>
+    <!-- Premium Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray">
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-main">
+                    <div class="logo-icon-wrapper">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    Rent<span>Hub</span>
+                </div>
+                <div class="logo-tagline">Why Buy When You Can Rent?</div>
+            </a>
+
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search gear, tools, electronics...">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="messages.html" class="nav-icon-link"><i class="fas fa-comment-dots"></i></a>
+                <a href="bookings.html" class="nav-icon-link active"><i class="fas fa-calendar-check"></i></a>
+                <a href="profile.html" class="nav-icon-link"><i class="fas fa-user-circle"></i></a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container section-padding">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <div style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;">My Rental Orders</h1>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Track your active and previous rental
+                        bookings.</p>
+                </div>
+                <div class="tabs"
+                    style="display: flex; gap: 1rem; background: #e5e7eb; padding: 5px; border-radius: 12px;">
+                    <button class="tab-btn active" onclick="switchBookingTab('current')"
+                        style="padding: 0.75rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; font-weight: 700; background: white; color: var(--primary); transition: 0.3s;">Current</button>
+                    <button class="tab-btn" onclick="switchBookingTab('past')"
+                        style="padding: 0.75rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; background: transparent; color: var(--text-muted); transition: 0.3s;">Past</button>
+                </div>
+            </div>
+
+            <!-- CURRENT RENTALS -->
+            <div id="current-orders" class="booking-list">
+                <div class="card"
+                    style="padding: 0; overflow: hidden; border-radius: 20px; display: flex; margin-bottom: 2rem;">
+                    <div
+                        style="width: 300px; background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=600'); background-size: cover;">
+                    </div>
+                    <div
+                        style="padding: 2.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h2 style="font-size: 1.5rem;">Nintendo Switch OLED Bundle</h2>
+                                <span
+                                    style="background: #eff6ff; color: #2563eb; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; border: 1px solid #dbeafe;">ACTIVE</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Owner: <strong>Hamza
+                                    Khan</strong> • <i class="fas fa-location-dot"></i> G-11, Islamabad</p>
+                            <div
+                                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 1.5rem; background: var(--bg-soft); border-radius: 16px;">
+                                <div>
+                                    <span
+                                        style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">RENTAL
+                                        PERIOD</span>
+                                    <span style="font-weight: 700;">Mar 2 - Mar 8</span>
+                                </div>
+                                <div>
+                                    <span
+                                        style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">TOTAL
+                                        PAID</span>
+                                    <span style="font-weight: 700;">$145.00</span>
+                                </div>
+                                <div>
+                                    <span
+                                        style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">STATUS</span>
+                                    <span style="font-weight: 700; color: #10b981;">Picked Up</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" style="flex: 1;">Extend Rental</button>
+                            <button class="btn btn-outline" style="flex: 1;">Message Owner</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card"
+                    style="padding: 0; overflow: hidden; border-radius: 20px; display: flex; margin-bottom: 2rem;">
+                    <div
+                        style="width: 300px; background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600'); background-size: cover;">
+                    </div>
+                    <div
+                        style="padding: 2.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                                <h2 style="font-size: 1.5rem;">Deep Learning & Neural Networks</h2>
+                                <span
+                                    style="background: #fff7ed; color: #f59e0b; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; border: 1px solid #ffedd5;">PENDING
+                                    PICKUP</span>
+                            </div>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Owner: <strong>Ali Raza</strong>
+                                • <i class="fas fa-location-dot"></i> Bahria Phase 7, Rawalpindi</p>
+                            <div
+                                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 1.5rem; background: var(--bg-soft); border-radius: 16px;">
+                                <div>
+                                    <span
+                                        style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">RENTAL
+                                        PERIOD</span>
+                                    <span style="font-weight: 700;">Mar 5 - Mar 12</span>
+                                </div>
+                                <div>
+                                    <span
+                                        style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">TOTAL
+                                        PAID</span>
+                                    <span style="font-weight: 700;">$24.00</span>
+                                </div>
+                                <div>
+                                    <span
+                                        style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">ORDER
+                                        ID</span>
+                                    <span style="font-weight: 700;">#RH-9821</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" style="flex: 1;">View Details</button>
+                            <button class="btn btn-outline" style="flex: 0.5;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAST RENTALS -->
+            <div id="past-orders" class="booking-list" style="display: none;">
+                <div class="card" style="padding: 2rem; border-radius: 20px; opacity: 0.8;">
+                    <div style="display: flex; align-items: center; gap: 2rem;">
+                        <div
+                            style="width: 80px; height: 80px; border-radius: 12px; background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=200'); background-size: cover;">
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="margin-bottom: 0.25rem;">Sony Alpha A7 IV Camera</h3>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">Completed on Feb 20, 2026</p>
+                        </div>
+                        <div style="text-align: center; padding: 0 2rem;">
+                            <span
+                                style="display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">TOTAL</span>
+                            <span style="font-weight: 800;">$255.00</span>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Rent Again</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2026 RentHub Platform Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchBookingTab(tab) {
+            const current = document.getElementById('current-orders');
+            const past = document.getElementById('past-orders');
+            const btns = document.querySelectorAll('.tab-btn');
+
+            btns.forEach(b => {
+                b.classList.remove('active');
+                b.style.background = 'transparent';
+                b.style.color = 'var(--text-muted)';
+            });
+
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.add('active');
+            activeBtn.style.background = 'white';
+            activeBtn.style.color = 'var(--primary)';
+
+            if (tab === 'current') {
+                current.style.display = 'block';
+                past.style.display = 'none';
+            } else {
+                current.style.display = 'none';
+                past.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Detail | RentHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-premium.css">
+    <style>
+        .detail-hero { padding: 60px 0; }
+        .detail-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+        .detail-gallery { border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--card-border); }
+        .detail-main-img { width: 100%; height: 420px; object-fit: cover; display: block; }
+        .detail-thumbs { display: flex; gap: 0.75rem; padding: 0.75rem; background: var(--card-bg); }
+        .detail-thumb { width: 80px; height: 60px; object-fit: cover; border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; opacity: 0.7; }
+        .detail-thumb.active { border-color: var(--primary); opacity: 1; }
+        .detail-thumb:hover { opacity: 1; }
+        .detail-info { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl); padding: 2rem; }
+        .detail-cat { font-size: 0.72rem; font-weight: 800; color: var(--primary-light); text-transform: uppercase; letter-spacing: 0.08em; }
+        .detail-title { font-size: 1.8rem; font-family: var(--font-display); color: var(--text-main); margin: 0.5rem 0 1rem; letter-spacing: -0.03em; }
+        .detail-rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; }
+        .detail-stars { color: var(--gold); font-size: 1rem; }
+        .detail-rating span { font-size: 0.85rem; color: var(--text-muted); }
+        .detail-price-box { background: var(--bg-elevated); border: 1px solid var(--bg-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem; }
+        .detail-price-val { font-size: 2.2rem; font-weight: 900; font-family: var(--font-display); color: var(--primary-light); letter-spacing: -0.04em; }
+        .detail-price-unit { font-size: 0.85rem; color: var(--text-muted); }
+        .detail-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .detail-tag { display: flex; align-items: center; gap: 0.4rem; background: var(--bg-elevated); border: 1px solid var(--bg-border); border-radius: var(--radius-sm); padding: 0.45rem 0.9rem; font-size: 0.8rem; color: var(--text-body); font-weight: 600; }
+        .detail-tag i { color: var(--primary-light); font-size: 0.75rem; }
+        .detail-desc { font-size: 0.92rem; color: var(--text-body); line-height: 1.75; margin-bottom: 1.5rem; }
+        .detail-owner { display: flex; align-items: center; gap: 0.85rem; padding: 1.25rem; background: var(--bg-elevated); border: 1px solid var(--bg-border); border-radius: var(--radius-md); margin-bottom: 1.5rem; }
+        .detail-owner img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+        .detail-owner h4 { font-size: 0.92rem; font-weight: 700; color: var(--text-main); }
+        .detail-owner span { font-size: 0.78rem; color: var(--text-muted); }
+        .booking-form { margin-top: 0; }
+        .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+        .date-input { width: 100%; background: var(--bg-elevated); border: 1.5px solid var(--bg-border); color: var(--text-main); padding: 0.75rem; border-radius: var(--radius-sm); font-family: inherit; outline: none; font-size: 0.88rem; }
+        .date-input:focus { border-color: var(--primary); }
+        .date-input::-webkit-calendar-picker-indicator { filter: invert(0.5); }
+        .booking-total { display: flex; justify-content: space-between; padding: 1rem; background: rgba(13,148,136,0.08); border: 1px solid rgba(13,148,136,0.2); border-radius: var(--radius-sm); margin-bottom: 1rem; font-weight: 700; color: var(--text-main); font-size: 0.9rem; }
+        .booking-total span { color: var(--primary-light); font-size: 1.1rem; }
+        .similar-section { padding: 60px 0; }
+        .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 2rem; flex-wrap: wrap; }
+        .breadcrumb a { color: var(--text-muted); transition: color 0.2s; }
+        .breadcrumb a:hover { color: var(--primary-light); }
+        .breadcrumb i { font-size: 0.65rem; color: var(--text-muted); }
+        @media(max-width:900px){ .detail-grid { grid-template-columns: 1fr; } .detail-main-img { height: 280px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                <div class="logo-text">
+                    <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                    <div class="logo-tagline">Why Buy When You Can Rent?</div>
+                </div>
+            </a>
+            <div class="nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Search items to rent..."></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container detail-hero">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="browse.html">Browse</a>
+            <i class="fas fa-chevron-right"></i>
+            <span id="breadCat">Category</span>
+            <i class="fas fa-chevron-right"></i>
+            <span id="breadTitle">Item</span>
+        </div>
+
+        <div class="detail-grid">
+            <!-- Gallery -->
+            <div class="detail-gallery">
+                <img id="mainImg" src="" alt="" class="detail-main-img">
+                <div class="detail-thumbs" id="thumbs"></div>
+            </div>
+
+            <!-- Info + Booking -->
+            <div class="detail-info">
+                <div class="detail-cat" id="detailCat"></div>
+                <h1 class="detail-title" id="detailTitle">Loading...</h1>
+                <div class="detail-rating">
+                    <div class="detail-stars" id="detailStars"></div>
+                    <span id="detailRating"></span>
+                </div>
+
+                <div class="detail-price-box">
+                    <div class="detail-price-val" id="detailPrice"></div>
+                    <p class="detail-price-unit" id="detailUnit"></p>
+                </div>
+
+                <div class="detail-tags" id="detailTags"></div>
+                <p class="detail-desc" id="detailDesc"></p>
+
+                <div class="detail-owner">
+                    <img id="ownerImg" src="" alt="Owner">
+                    <div>
+                        <h4 id="ownerName"></h4>
+                        <span id="ownerSub"></span>
+                    </div>
+                    <a href="#" class="btn btn-outline btn-sm" style="margin-left:auto;">Message</a>
+                </div>
+
+                <!-- Booking Widget -->
+                <div class="booking-form">
+                    <div class="date-row">
+                        <div>
+                            <label class="form-label">From Date</label>
+                            <input type="date" class="date-input" id="dateFrom">
+                        </div>
+                        <div>
+                            <label class="form-label">To Date</label>
+                            <input type="date" class="date-input" id="dateTo">
+                        </div>
+                    </div>
+                    <div class="booking-total">
+                        <span>Estimated Total</span>
+                        <span id="bookingTotal">Rs. 0</span>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%; padding:1rem; font-size:1rem;" onclick="alert('Booking request sent! The owner will confirm shortly.')">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </button>
+                    <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem;"><i class="fas fa-shield-halved"></i> Secure payment &amp; owner verified</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Similar Items -->
+    <section class="similar-section" style="background: var(--bg-surface); border-top: 1px solid var(--bg-border);">
+        <div class="container">
+            <div class="section-header-row reveal-up">
+                <div>
+                    <div class="section-tag">More Like This</div>
+                    <h2 class="section-title" style="margin-bottom:0;">Similar <span class="gradient-text">Items</span></h2>
+                </div>
+                <a href="browse.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="items-grid premium-items-grid" id="similarGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer (minimal) -->
+    <footer class="premium-footer" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 RentHub Platform. All rights reserved.</p>
+                <p class="footer-love">Made with <i class="fas fa-heart" style="color:#ef4444;"></i> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="float-wrap">
+        <button class="float-btn float-top" id="backToTop" style="display:none;"><i class="fas fa-chevron-up"></i></button>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="home-premium.js"></script>
+    <script>
+    (function() {
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id')) || 1;
+        const item = ITEMS.find(i => i.id === id) || ITEMS[0];
+
+        // Populate details
+        document.title = item.name + ' | RentHub';
+        document.getElementById('detailCat').textContent   = item.catLabel;
+        document.getElementById('detailTitle').textContent = item.name;
+        document.getElementById('detailDesc').textContent  = item.desc;
+        document.getElementById('detailPrice').textContent = 'Rs. ' + item.price.toLocaleString();
+        document.getElementById('detailUnit').textContent  = 'per ' + item.unit;
+        document.getElementById('detailStars').textContent = '★'.repeat(Math.round(item.rating));
+        document.getElementById('detailRating').textContent = `${item.rating} out of 5 (${item.reviews} reviews)`;
+        document.getElementById('breadCat').textContent   = item.catLabel;
+        document.getElementById('breadTitle').textContent = item.name;
+
+        // Image
+        const mainImg = document.getElementById('mainImg');
+        mainImg.src = item.img; mainImg.alt = item.name;
+
+        // Thumbs (reuse same image slightly varied)
+        const thumbUrls = [item.img, item.img + '&blur=2', item.img + '&sat=-50', item.img + '&bri=10'];
+        const thumbsEl = document.getElementById('thumbs');
+        thumbUrls.slice(0, 4).forEach((url, i) => {
+            const img = document.createElement('img');
+            img.src = item.img; img.className = 'detail-thumb' + (i === 0 ? ' active' : '');
+            img.addEventListener('click', () => {
+                mainImg.src = item.img;
+                document.querySelectorAll('.detail-thumb').forEach(t => t.classList.remove('active'));
+                img.classList.add('active');
+            });
+            thumbsEl.appendChild(img);
+        });
+
+        // Tags
+        const tagsEl = document.getElementById('detailTags');
+        [['location-dot', item.location], ['star', `${item.rating} Rating`], ['tag', item.badge], ['clock', `Per ${item.unit}`]].forEach(([icon, text]) => {
+            tagsEl.innerHTML += `<div class="detail-tag"><i class="fas fa-${icon}"></i> ${text}</div>`;
+        });
+
+        // Owner (fake)
+        const owners = [
+            { name: 'Ali Hassan', sub: 'Verified Owner · 4 years', img: 'https://i.pravatar.cc/150?u=owner1' },
+            { name: 'Sara Khan',  sub: 'Top Rated Owner · 2 years', img: 'https://i.pravatar.cc/150?u=owner2' },
+            { name: 'Usman Taj', sub: 'Community Member · 1 year',  img: 'https://i.pravatar.cc/150?u=owner3' }
+        ];
+        const owner = owners[id % 3];
+        document.getElementById('ownerImg').src = owner.img;
+        document.getElementById('ownerName').textContent = owner.name;
+        document.getElementById('ownerSub').textContent  = owner.sub;
+
+        // Booking total calculator
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('dateFrom').min = today;
+        document.getElementById('dateTo').min   = today;
+        function calcTotal() {
+            const from = new Date(document.getElementById('dateFrom').value);
+            const to   = new Date(document.getElementById('dateTo').value);
+            if (!isNaN(from) && !isNaN(to) && to > from) {
+                const days = Math.ceil((to - from) / 86400000);
+                document.getElementById('bookingTotal').textContent = 'Rs. ' + (days * item.price).toLocaleString();
+            }
+        }
+        document.getElementById('dateFrom').addEventListener('change', calcTotal);
+        document.getElementById('dateTo').addEventListener('change', calcTotal);
+
+        // Similar items
+        const similar = ITEMS.filter(i => i.category === item.category && i.id !== item.id).slice(0, 3);
+        document.getElementById('similarGrid').innerHTML = similar.map(s => `
+            <div class="item-card premium-item reveal-up">
+                <div class="item-thumb" style="background-image:url('${s.img}'); background-size:cover; background-position:center;">
+                    <span class="item-badge">${s.badge}</span>
+                    <div class="item-thumb-overlay">
+                        <a href="detail.html?id=${s.id}" class="btn btn-primary quick-rent"><i class="fas fa-key"></i> Rent Now</a>
+                    </div>
+                </div>
+                <div class="item-body">
+                    <div class="item-head">
+                        <h3>${s.name}</h3>
+                        <div class="item-price">Rs.${s.price.toLocaleString()}<span>/${s.unit}</span></div>
+                    </div>
+                    <div class="item-meta">
+                        <div class="meta-info"><i class="fas fa-star" style="color:#f59e0b;"></i> ${s.rating}</div>
+                        <div class="meta-info"><i class="fas fa-location-dot"></i> ${s.location}</div>
+                    </div>
+                </div>
+            </div>`).join('');
+
+        // Scroll reveal
+        setTimeout(() => {
+            document.querySelectorAll('.reveal-up').forEach(el => el.classList.add('visible'));
+        }, 100);
+    })();
+    </script>
+</body>
+</html>

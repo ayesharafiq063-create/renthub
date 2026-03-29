@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentHub | Why Buy When You Can Rent?</title>
+    <meta name="description" content="Pakistan's #1 peer-to-peer rental marketplace. Rent property, vehicles, electronics, furniture, tools, sports equipment, and books.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-premium.css">
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ░░ NAVBAR ░░ -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                <div class="logo-text">
+                    <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                    <div class="logo-tagline">Why Buy When You Can Rent?</div>
+                </div>
+            </a>
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search items to rent...">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ══════════════════════════════════════════
+             HERO SECTION
+        ═══════════════════════════════════════════ -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-orb orb-1"></div>
+            <div class="hero-orb orb-2"></div>
+            <div class="hero-orb orb-3"></div>
+
+            <div class="container hero-split">
+                <div class="hero-content">
+                    <div class="hero-pill">
+                        <span class="pill-dot"></span>
+                        Pakistan's No.1 Peer-to-Peer Rental Hub
+                    </div>
+                    <h1>
+                        <span class="h1-top">Why Buy When</span>
+                        <span class="gradient-text h1-mid">You Can Rent?</span>
+                    </h1>
+                        Property, Vehicles, Electronics, Furniture, Tools, Sports Equipment and Books — delivered to your door.
+
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon-inner"></i>
+                        <input type="text" placeholder="What do you need today?">
+                        <button class="btn btn-primary">Find It</button>
+                    </div>
+
+                    <div class="hero-trust">
+                        <div class="trust-badge"><i class="fas fa-shield-halved"></i> Verified Items</div>
+                        <div class="trust-badge"><i class="fas fa-lock"></i> Secure Payments</div>
+                        <div class="trust-badge"><i class="fas fa-star"></i> Community Rated</div>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-target="12000">0</span><span class="stat-suf">+</span>
+                            <span class="stat-label">Items Listed</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-target="4800">0</span><span class="stat-suf">+</span>
+                            <span class="stat-label">Happy Renters</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-target="7">0</span><span class="stat-suf"></span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="floating-card card-1 glass-card">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=300" alt="Camera">
+                        <div class="item-info">
+                            <h4>Sony Alpha A7 IV</h4>
+                            <span class="price">Rs.3,500/day</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    <div class="floating-card card-2 glass-card">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=300" alt="Sofa">
+                        <div class="item-info">
+                            <h4>L-Shape Sofa Set</h4>
+                            <span class="price">Rs.3,500/day</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    <div class="floating-card card-3 glass-card">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=300" alt="Laptop">
+                        <div class="item-info">
+                            <h4>MacBook Pro M2</h4>
+                            <span class="price">Rs.2,500/day</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Ticker -->
+        <div class="ticker-wrap">
+            <div class="ticker-track">
+                <span><i class="fas fa-house-chimney"></i> Property</span>
+                <span><i class="fas fa-car"></i> Vehicles</span>
+                <span><i class="fas fa-laptop"></i> Electronics</span>
+                <span><i class="fas fa-screwdriver-wrench"></i> Tools</span>
+                <span><i class="fas fa-couch"></i> Furniture</span>
+                <span><i class="fas fa-futbol"></i> Sports</span>
+                <span><i class="fas fa-book-open"></i> Books</span>
+                <span><i class="fas fa-house-chimney"></i> Property</span>
+                <span><i class="fas fa-car"></i> Vehicles</span>
+                <span><i class="fas fa-laptop"></i> Electronics</span>
+                <span><i class="fas fa-screwdriver-wrench"></i> Tools</span>
+                <span><i class="fas fa-couch"></i> Furniture</span>
+                <span><i class="fas fa-futbol"></i> Sports</span>
+                <span><i class="fas fa-book-open"></i> Books</span>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             8 CATEGORIES
+        ═══════════════════════════════════════════ -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center reveal-up">
+                    <div class="section-tag">All Categories</div>
+                    <h2 class="section-title">Browse by <span class="gradient-text">Category</span></h2>
+                    <p class="section-subtitle" style="margin:0 auto 3rem;">Explore our curated selection of premium rental categories.</p>
+                </div>
+                <div class="category-grid reveal-up delay-1">
+                    <!-- 1. Property (Giant) -->
+                    <a href="browse.html?cat=property" class="cat-card cat-prop">
+                        <div class="cat-icon" data-cat="property"><i class="fas fa-house-chimney"></i></div>
+                        <div class="cat-info">
+                            <h3>Ghar / Property</h3>
+                            <p>Flat, Room, Villa, Office Space, and Luxury Plots in prime locations.</p>
+                            <span class="cat-count">6 Items</span>
+                        </div>
+                    </a>
+
+                    <!-- 2. Vehicles (Wide) -->
+                    <a href="browse.html?cat=vehicles" class="cat-card cat-veh">
+                        <div class="cat-icon" data-cat="vehicles"><i class="fas fa-car"></i></div>
+                        <div class="cat-info">
+                            <h3>Vehicles</h3>
+                            <p>Car, Bike, Van, Bicycle</p>
+                            <span class="cat-count">6 Items</span>
+                        </div>
+                    </a>
+
+                    <!-- 3. Electronics (Wide) -->
+                    <a href="browse.html?cat=electronics" class="cat-card cat-elec">
+                        <div class="cat-icon" data-cat="electronics"><i class="fas fa-laptop"></i></div>
+                        <div class="cat-info">
+                            <h3>Electronics</h3>
+                            <p>Laptop, Camera, Projector, AC</p>
+                            <span class="cat-count">6 Items</span>
+                        </div>
+                    </a>
+
+                    <!-- 4. Tools (Small) -->
+                    <a href="browse.html?cat=tools" class="cat-card cat-sm">
+                        <div class="cat-icon" data-cat="tools"><i class="fas fa-screwdriver-wrench"></i></div>
+                        <h3>Tools</h3>
+                        <span class="cat-count">6 Items</span>
+                    </a>
+
+                    <!-- 5. Furniture (Small) -->
+                    <a href="browse.html?cat=furniture" class="cat-card cat-sm">
+                        <div class="cat-icon" data-cat="furniture"><i class="fas fa-couch"></i></div>
+                        <h3>Furniture</h3>
+                        <span class="cat-count">5 Items</span>
+                    </a>
+
+                    <!-- 6. Sports (Small) -->
+                    <a href="browse.html?cat=sports" class="cat-card cat-sm">
+                        <div class="cat-icon" data-cat="sports"><i class="fas fa-futbol"></i></div>
+                        <h3>Sports</h3>
+                        <span class="cat-count">6 Items</span>
+                    </a>
+
+                    <!-- 7. Books (Small) -->
+                    <a href="browse.html?cat=books" class="cat-card cat-sm">
+                        <div class="cat-icon" data-cat="books"><i class="fas fa-book-open"></i></div>
+                        <h3>Education</h3>
+                        <span class="cat-count">6 Items</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             HOW IT WORKS
+        ═══════════════════════════════════════════ -->
+        <section class="section-padding how-it-works">
+            <div class="container">
+                <div class="text-center reveal-up">
+                    <div class="section-tag">Simple Process</div>
+                    <h2 class="section-title">How <span class="gradient-text">RentHub</span> Works</h2>
+                    <p class="section-subtitle" style="margin:0 auto 0;">From discovery to doorstep in 3 easy steps.</p>
+                </div>
+                <div class="steps">
+                    <div class="step reveal-up delay-1">
+                        <div class="step-number">01</div>
+                        <div class="step-icon-wrap"><i class="fas fa-magnifying-glass"></i></div>
+                        <h3>Find What You Need</h3>
+                        <p>Browse our growing catalog or search by keyword. Filter by category, location, and price.</p>
+                    </div>
+                    <div class="step reveal-up delay-2">
+                        <div class="step-number">02</div>
+                        <div class="step-icon-wrap"><i class="fas fa-calendar-check"></i></div>
+                        <h3>Book Instantly</h3>
+                        <p>Request dates, connect with the owner, and confirm your rental securely online.</p>
+                    </div>
+                    <div class="step reveal-up delay-3">
+                        <div class="step-number">03</div>
+                        <div class="step-icon-wrap"><i class="fas fa-box-open"></i></div>
+                        <h3>Enjoy and Return</h3>
+                        <p>Pick up the item or get it delivered. Use it, love it, then return it when done.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             FEATURED ITEMS
+        ═══════════════════════════════════════════ -->
+        <section class="section-padding featured-section">
+            <div class="container">
+                <div class="section-header-row reveal-up">
+                    <div>
+                        <div class="section-tag">Handpicked For You</div>
+                        <h2 class="section-title" style="margin-bottom:0;">Featured <span class="gradient-text">Items</span></h2>
+                    </div>
+                    <a href="browse.html" class="btn btn-outline">Explore All <i class="fas fa-arrow-right" style="margin-left:6px;"></i></a>
+                </div>
+                <div id="featured-items" class="items-grid premium-items-grid"></div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             POPULAR RENTALS
+        ═══════════════════════════════════════════ -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="text-center reveal-up">
+                    <div class="section-tag">Trending Now</div>
+                    <h2 class="section-title">Popular <span class="gradient-text">Rentals</span></h2>
+                    <p class="section-subtitle" style="margin:0 auto 3rem;">The most rented items this week across Pakistan.</p>
+                </div>
+                <div id="popular-items" class="items-grid premium-items-grid"></div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             TESTIMONIALS
+        ═══════════════════════════════════════════ -->
+        <section class="section-padding testimonials-section">
+            <div class="container">
+                <div class="text-center reveal-up">
+                    <div class="section-tag">Community Love</div>
+                    <h2 class="section-title">Trusted by <span class="gradient-text">Thousands</span></h2>
+                    <p class="section-subtitle" style="margin:0 auto 3rem;">Real stories from real renters across Pakistan.</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="test-card reveal-up delay-1">
+                        <div class="stars">★★★★★</div>
+                        <p>"Rented a 4K projector for my product launch. The whole setup was flawless — save money, look professional!"</p>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=ali1" alt="Ali Raza">
+                            <div><h4>Ali Raza</h4><span>Brand Manager, Karachi</span></div>
+                        </div>
+                    </div>
+                    <div class="test-card reveal-up delay-2">
+                        <p>"RentHub saved me Rs.80,000! I rented a Sony mirrorless camera for my sister's wedding instead of buying one."</p>
+                        <div class="stars">★★★★★</div>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=ayesha2" alt="Ayesha Babar">
+                            <div><h4>Ayesha Babar</h4><span>Verified Member, Lahore</span></div>
+                        </div>
+                    </div>
+                    <div class="test-card reveal-up delay-3">
+                        <div class="stars">★★★★★</div>
+                        <p>"Listed my drill and generator and earned Rs.40,000 in just one month. Absolutely brilliant platform!"</p>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=hassan3" alt="Hassan Raza">
+                            <div><h4>Hassan Raza</h4><span>Item Owner, Islamabad</span></div>
+                        </div>
+                    </div>
+                    <div class="test-card reveal-up delay-4">
+                        <div class="stars">★★★★★</div>
+                        <p>"Hired a full event setup — tent, chairs, crockery — for my daughter's mehndi. Everything was perfect and on time."</p>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=nadia4" alt="Nadia Khan">
+                            <div><h4>Nadia Khan</h4><span>Event Host, Faisalabad</span></div>
+                        </div>
+                    </div>
+                    <div class="test-card reveal-up delay-5">
+                        <div class="stars">★★★★★</div>
+                        <p>"Rented MDCAT prep books for 2 months. Saved almost Rs.5,000 and got exact same quality. 10/10 recommend!"</p>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=zara5" alt="Zara Malik">
+                            <div><h4>Zara Malik</h4><span>Medical Student, Lahore</span></div>
+                        </div>
+                    </div>
+                    <div class="test-card reveal-up delay-1">
+                        <div class="stars">★★★★★</div>
+                        <p>"Needed an extra bed for guest. King size bed with mattress arrived in 2 hours. Superb service!"</p>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=bilal6" alt="Bilal Ahmed">
+                            <div><h4>Bilal Ahmed</h4><span>Homeowner, Rawalpindi</span></div>
+                        </div>
+                    </div>
+                    <div class="test-card reveal-up delay-2">
+                        <div class="stars">★★★★★</div>
+                        <p>"Listed my DSLR and it's almost always rented out! Great way to cover my equipment costs."</p>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=saba7" alt="Saba Qamar">
+                            <div><h4>Saba Qamar</h4><span>Photographer, Karachi</span></div>
+                        </div>
+                    </div>
+                    <div class="test-card reveal-up delay-3">
+                        <div class="stars">★★★★★</div>
+                        <p>"Rented a generator during a power outage. It was delivered and set up perfectly. Life saver!"</p>
+                        <div class="test-user">
+                            <img src="https://i.pravatar.cc/150?u=umer8" alt="Umer Sheikh">
+                            <div><h4>Umer Sheikh</h4><span>Business Owner, Faisalabad</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════
+             CTA SECTION
+        ═══════════════════════════════════════════ -->
+        <section class="premium-cta-section">
+            <div class="container cta-inner reveal-up">
+                <div class="cta-left">
+                    <div class="section-tag">Start Today</div>
+                    <h2>Ready to <span class="gradient-text">Rent or Earn?</span></h2>
+                    <p>Whether you want to rent something or list your own items — RentHub makes it effortless, secure, and profitable for everyone.</p>
+                    <div class="cta-btns">
+                        <a href="browse.html" class="btn btn-primary btn-lg"><i class="fas fa-magnifying-glass"></i> Browse Items</a>
+                        <a href="add-item.html" class="btn btn-outline btn-lg"><i class="fas fa-plus"></i> List Your Item</a>
+                    </div>
+                </div>
+                <div class="cta-right">
+                    <div class="cta-card-stack">
+                        <div class="cta-mini-card" style="transform: rotate(-4deg) translate(-20px, 10px);">
+                            <i class="fas fa-house-chimney"></i>
+                            <span>Property</span>
+                            <strong>From Rs.2,200/day</strong>
+                        </div>
+                        <div class="cta-mini-card" style="transform: rotate(3deg) translate(30px, -15px);">
+                            <i class="fas fa-car"></i>
+                            <span>Vehicles</span>
+                            <strong>From Rs.700/day</strong>
+                        </div>
+                        <div class="cta-mini-card" style="transform: rotate(-1deg) translate(5px, 35px);">
+                            <i class="fas fa-screwdriver-wrench"></i>
+                            <span>Tools</span>
+                            <strong>From Rs.450/day</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer class="premium-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-col footer-brand-col">
+                    <a href="index.html" class="logo" style="margin-bottom:0;">
+                        <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                        <div class="logo-text">
+                            <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                        </div>
+                    </a>
+                    <p class="footer-desc">Pakistan's premier peer-to-peer rental marketplace. Empowering communities to share more and own less.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="browse.html?cat=property">Property</a></li>
+                        <li><a href="browse.html?cat=vehicles">Vehicles</a></li>
+                        <li><a href="browse.html?cat=electronics">Electronics</a></li>
+                        <li><a href="browse.html?cat=tools">Tools</a></li>
+                        <li><a href="browse.html?cat=furniture">Furniture</a></li>
+                        <li><a href="browse.html?cat=sports">Sports</a></li>
+                        <li><a href="browse.html?cat=books">Books</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="contact.html">About Us</a></li>
+                        <li><a href="add-item.html">List an Item</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RentHub Platform. All rights reserved.</p>
+                <p class="footer-love">Made with <i class="fas fa-heart" style="color:#ef4444;"></i> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="float-wrap">
+        <a href="https://wa.me/923001234567" target="_blank" class="float-btn float-wa" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="float-label">Support</span>
+        </a>
+        <button class="float-btn float-top" id="backToTop" style="display:none;">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="home-premium.js"></script>
+</body>
+</html>

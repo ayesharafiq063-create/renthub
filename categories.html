@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Categories | RentHub</title>
+    <meta name="description" content="Browse all 7 rental categories on RentHub — Property, Vehicles, Electronics, Tools, Furniture, Sports, and Books.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-premium.css">
+    <style>
+        .cat-hero { padding: 90px 0 70px; background: var(--bg-elevated); border-bottom: 1px solid var(--bg-border); text-align: center; position: relative; overflow: hidden; }
+        .cat-hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at center 30%, rgba(13,148,136,0.15) 0%, transparent 65%); pointer-events:none; }
+        .cat-hero h1 { font-size: clamp(2.2rem,5vw,3.5rem); }
+
+        .big-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; padding: 5rem 0; }
+        .big-cat-card {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl);
+            overflow: hidden; transition: var(--transition); cursor: pointer; text-decoration: none; display: block;
+        }
+        .big-cat-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-teal); border-color: rgba(13,148,136,0.4); }
+        .bcc-header { padding: 2.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; }
+        .bcc-icon { width: 70px; height: 70px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+        .bcc-header h2 { font-size: 1.4rem; font-family: var(--font-display); color: var(--text-main); letter-spacing: -0.03em; margin-bottom: 0.3rem; }
+        .bcc-header p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+        .bcc-items { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 2rem 1.5rem; }
+        .bcc-item-tag { font-size: 0.74rem; font-weight: 600; background: var(--bg-elevated); border: 1px solid var(--bg-border); color: var(--text-muted); padding: 0.28rem 0.65rem; border-radius: 100px; }
+        .bcc-footer { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-top: 1px solid var(--bg-border); background: var(--bg-elevated); }
+        .bcc-count { font-size: 0.8rem; font-weight: 700; color: var(--primary-light); }
+        .bcc-link { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; transition: color 0.2s; }
+        .big-cat-card:hover .bcc-link { color: var(--primary-light); }
+
+        .stats-strip { background: var(--bg-elevated); border: 1px solid var(--bg-border); border-radius: var(--radius-lg); padding: 2rem 3rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 1rem; }
+        .strip-stat { text-align: center; }
+        .s-num { font-size: 2rem; font-weight: 900; font-family: var(--font-display); color: var(--text-main); letter-spacing: -0.04em; }
+        .s-suf { color: var(--primary-light); }
+        .s-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-top: 0.2rem; }
+        @media(max-width:768px){ .stats-strip { grid-template-columns: 1fr 1fr; padding: 1.5rem; } .big-cat-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                <div class="logo-text">
+                    <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                    <div class="logo-tagline">Why Buy When You Can Rent?</div>
+                </div>
+            </a>
+            <div class="nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Search items to rent..."></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html" class="active">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="cat-hero">
+        <div class="container" style="position:relative; z-index:1;">
+            <div class="section-tag reveal-up">All Categories</div>
+            <h1 class="section-title reveal-up delay-1">Browse by <span class="gradient-text">Category</span></h1>
+            <p class="section-subtitle" reveal-up delay-2" style="margin:0 auto;">Seven powerful categories — everything from luxury villas to cricket bats.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Stats Strip -->
+        <div class="stats-strip reveal-up" style="margin-top: 3rem;">
+            <div class="strip-stat"><span class="s-num">7</span><span class="s-suf"></span><span class="s-label">Categories</span></div>
+            <div class="strip-stat"><span class="s-num" data-target="47">0</span><span class="s-suf">+</span><span class="s-label">Sample Items</span></div>
+            <div class="strip-stat"><span class="s-num" data-target="4800">0</span><span class="s-suf">+</span><span class="s-label">Active Renters</span></div>
+            <div class="strip-stat"><span class="s-num" data-target="99">0</span><span class="s-suf">%</span><span class="s-label">Satisfaction</span></div>
+        </div>
+
+        <!-- Big Category Cards -->
+        <div class="big-cat-grid">
+            <a href="browse.html?cat=property" class="big-cat-card reveal-up delay-1">
+                <div class="bcc-header">
+                    <div class="bcc-icon" style="background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.25);"><i class="fas fa-house-chimney"></i></div>
+                    <div><h2>Ghar / Property</h2><p>Rent flats, rooms, villas, and office spaces across Pakistan.</p></div>
+                </div>
+                <div class="bcc-items">
+                    <span class="bcc-item-tag">Furnished Flat</span><span class="bcc-item-tag">Studio Room</span>
+                    <span class="bcc-item-tag">Villa + Pool</span><span class="bcc-item-tag">Office Space</span>
+                    <span class="bcc-item-tag">Farmhouse</span>
+                </div>
+                <div class="bcc-footer">
+                    <span class="bcc-count">6 Items Available</span>
+                    <span class="bcc-link">Explore <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="browse.html?cat=vehicles" class="big-cat-card reveal-up delay-2">
+                <div class="bcc-header">
+                    <div class="bcc-icon" style="background:rgba(99,102,241,0.12); color:#6366f1; border:1px solid rgba(99,102,241,0.25);"><i class="fas fa-car"></i></div>
+                    <div><h2>Vehicles</h2><p>Cars, bikes, vans, and bicycles for every journey and budget.</p></div>
+                </div>
+                <div class="bcc-items">
+                    <span class="bcc-item-tag">Toyota Corolla</span><span class="bcc-item-tag">Honda CD 70</span>
+                    <span class="bcc-item-tag">Hiace Van</span><span class="bcc-item-tag">Mountain Bicycle</span>
+                    <span class="bcc-item-tag">Yamaha YBR 125</span>
+                </div>
+                <div class="bcc-footer">
+                    <span class="bcc-count">6 Items Available</span>
+                    <span class="bcc-link">Explore <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="browse.html?cat=electronics" class="big-cat-card reveal-up delay-3">
+                <div class="bcc-header">
+                    <div class="bcc-icon" style="background:rgba(139,92,246,0.12); color:#8b5cf6; border:1px solid rgba(139,92,246,0.25);"><i class="fas fa-laptop"></i></div>
+                    <div><h2>Electronics</h2><p>MacBooks, cameras, projectors, drones, ACs and more.</p></div>
+                </div>
+                <div class="bcc-items">
+                    <span class="bcc-item-tag">MacBook Pro M2</span><span class="bcc-item-tag">Sony Alpha A7 IV</span>
+                    <span class="bcc-item-tag">4K Projector</span><span class="bcc-item-tag">DJI Mini 3 Pro</span>
+                    <span class="bcc-item-tag">Portable AC</span>
+                </div>
+                <div class="bcc-footer">
+                    <span class="bcc-count">6 Items Available</span>
+                    <span class="bcc-link">Explore <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+
+            <a href="browse.html?cat=tools" class="big-cat-card reveal-up delay-2">
+                <div class="bcc-header">
+                    <div class="bcc-icon" style="background:rgba(245,158,11,0.12); color:#f59e0b; border:1px solid rgba(245,158,11,0.25);"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <div><h2>Tools / Equipment</h2><p>Drill machines, generators, water pumps, pressure washers.</p></div>
+                </div>
+                <div class="bcc-items">
+                    <span class="bcc-item-tag">Bosch Drill</span><span class="bcc-item-tag">10kVA Generator</span>
+                    <span class="bcc-item-tag">Water Pump</span><span class="bcc-item-tag">Angle Grinder</span>
+                    <span class="bcc-item-tag">Pressure Washer</span>
+                </div>
+                <div class="bcc-footer">
+                    <span class="bcc-count">6 Items Available</span>
+                    <span class="bcc-link">Explore <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="browse.html?cat=furniture" class="big-cat-card reveal-up delay-3">
+                <div class="bcc-header">
+                    <div class="bcc-icon" style="background:rgba(6,182,212,0.12); color:#06b6d4; border:1px solid rgba(6,182,212,0.25);"><i class="fas fa-couch"></i></div>
+                    <div><h2>Furniture</h2><p>Sofas, beds, dining sets, wardrobes, and office furniture.</p></div>
+                </div>
+                <div class="bcc-items">
+                    <span class="bcc-item-tag">L-Shape Sofa</span><span class="bcc-item-tag">King Bed</span>
+                    <span class="bcc-item-tag">Dining Table</span><span class="bcc-item-tag">Wardrobe</span>
+                    <span class="bcc-item-tag">Office Workstation</span>
+                </div>
+                <div class="bcc-footer">
+                    <span class="bcc-count">5 Items Available</span>
+                    <span class="bcc-link">Explore <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="browse.html?cat=sports" class="big-cat-card reveal-up delay-1">
+                <div class="bcc-header">
+                    <div class="bcc-icon" style="background:rgba(132,204,22,0.12); color:#84cc16; border:1px solid rgba(132,204,22,0.25);"><i class="fas fa-futbol"></i></div>
+                    <div><h2>Sports / Outdoor</h2><p>Cricket kits, camping tents, golf sets, kayaks, gym gear.</p></div>
+                </div>
+                <div class="bcc-items">
+                    <span class="bcc-item-tag">Cricket Kit</span><span class="bcc-item-tag">Camping Tent</span>
+                    <span class="bcc-item-tag">Golf Set</span><span class="bcc-item-tag">Kayak</span>
+                    <span class="bcc-item-tag">Gym Bundle</span>
+                </div>
+                <div class="bcc-footer">
+                    <span class="bcc-count">6 Items Available</span>
+                    <span class="bcc-link">Explore <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <a href="browse.html?cat=books" class="big-cat-card reveal-up delay-2">
+                <div class="bcc-header">
+                    <div class="bcc-icon" style="background:rgba(251,191,36,0.12); color:#fbbf24; border:1px solid rgba(251,191,36,0.25);"><i class="fas fa-book-open"></i></div>
+                    <div><h2>Books / Education</h2><p>FSc, MDCAT, O-Levels, Engineering, CSS/PMS, IELTS packs.</p></div>
+                </div>
+                <div class="bcc-items">
+                    <span class="bcc-item-tag">FSc Pre-Medical</span><span class="bcc-item-tag">MDCAT Notes</span>
+                    <span class="bcc-item-tag">O-Level Books</span><span class="bcc-item-tag">CSS Bundle</span>
+                    <span class="bcc-item-tag">IELTS Pack</span>
+                </div>
+                <div class="bcc-footer">
+                    <span class="bcc-count">6 Items Available</span>
+                    <span class="bcc-link">Explore <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="premium-footer" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 RentHub Platform. All rights reserved.</p>
+                <p class="footer-love">Made with <i class="fas fa-heart" style="color:#ef4444;"></i> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="float-wrap">
+        <button class="float-btn float-top" id="backToTop" style="display:none;"><i class="fas fa-chevron-up"></i></button>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="home-premium.js"></script>
+</body>
+</html>

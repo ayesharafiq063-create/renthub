@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Your Item | RentHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-premium.css">
+    <style>
+        .add-hero { background: var(--bg-elevated); border-bottom: 1px solid var(--bg-border); padding: 60px 0 50px; text-align: center; position: relative; overflow: hidden; }
+        .add-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center 30%, rgba(13,148,136,0.12) 0%, transparent 65%); pointer-events:none; }
+        .add-layout { display: grid; grid-template-columns: 1fr 380px; gap: 2.5rem; padding: 3.5rem 0 6rem; align-items: start; }
+        .add-form-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl); padding: 2.5rem; }
+        .add-form-section { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--bg-border); }
+        .add-form-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .add-form-section h3 { font-size: 1.05rem; font-family: var(--font-display); font-weight: 800; color: var(--text-main); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem; }
+        .add-form-section h3 i { color: var(--primary-light); font-size: 0.9rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .upload-area {
+            border: 2px dashed var(--bg-border); border-radius: var(--radius-md);
+            padding: 3rem 2rem; text-align: center; cursor: pointer; transition: all 0.2s;
+            background: var(--bg-elevated);
+        }
+        .upload-area:hover { border-color: var(--primary); background: rgba(13,148,136,0.04); }
+        .upload-area i { font-size: 2.5rem; color: var(--text-muted); margin-bottom: 1rem; display: block; }
+        .upload-area p { font-size: 0.88rem; color: var(--text-muted); }
+        .upload-area span { color: var(--primary-light); font-weight: 700; }
+        textarea.form-control { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+        /* Sidebar tips */
+        .add-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+        .tip-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 1.5rem; }
+        .tip-card h4 { font-size: 0.9rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); }
+        .tip-card h4 i { color: var(--primary-light); }
+        .tip-list { display: flex; flex-direction: column; gap: 0.6rem; }
+        .tip-list li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+        .tip-list li::before { content: '›'; color: var(--primary-light); font-weight: 900; flex-shrink: 0; }
+        .earn-card { background: linear-gradient(135deg, rgba(13,148,136,0.15), rgba(99,102,241,0.1)); border: 1px solid rgba(13,148,136,0.25); border-radius: var(--radius-lg); padding: 1.75rem; text-align: center; }
+        .earn-card h4 { color: var(--text-main); font-family: var(--font-display); margin-bottom: 0.5rem; }
+        .earn-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+        @media(max-width:900px){ .add-layout { grid-template-columns: 1fr; } .add-sidebar { order: -1; } .form-row { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                <div class="logo-text">
+                    <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                    <div class="logo-tagline">Why Buy When You Can Rent?</div>
+                </div>
+            </a>
+            <div class="nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Search items..."></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html" class="active">List Item</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="add-hero">
+        <div class="container" style="position:relative; z-index:1;">
+            <div class="section-tag reveal-up">Earn Passive Income</div>
+            <h1 class="section-title reveal-up delay-1">List Your <span class="gradient-text">Item</span></h1>
+            <p class="section-subtitle reveal-up delay-2" style="margin:0 auto;">Turn your idle assets into monthly income. Free to list, you control the price.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="add-layout">
+            <!-- Form -->
+            <div class="add-form-card">
+                <form onsubmit="event.preventDefault(); alert('Your item has been submitted for review! We will notify you within 24 hours.'); this.reset();">
+                    <!-- Basic Info -->
+                    <div class="add-form-section">
+                        <h3><i class="fas fa-circle-info"></i> Item Details</h3>
+                        <div class="form-group">
+                            <label class="form-label">Item Title</label>
+                            <input type="text" class="form-control" placeholder="e.g., Sony Alpha A7 IV Mirrorless Camera" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Category</label>
+                                <select class="form-control" required>
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option value="property">Ghar / Property</option>
+                                    <option value="vehicles">Vehicles</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="tools">Tools / Equipment</option>
+                                    <option value="furniture">Furniture</option>
+                                    <option value="sports">Sports / Outdoor</option>
+                                    <option value="books">Books / Education</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Condition</label>
+                                <select class="form-control">
+                                    <option>New / Like New</option>
+                                    <option>Excellent</option>
+                                    <option>Good</option>
+                                    <option>Fair</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" placeholder="Describe your item in detail — include brand, model, year, included accessories, and any conditions of use." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Pricing -->
+                    <div class="add-form-section">
+                        <h3><i class="fas fa-tag"></i> Pricing</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Price (Rs.)</label>
+                                <input type="number" class="form-control" placeholder="e.g., 1500" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Rental Period</label>
+                                <select class="form-control">
+                                    <option>Per Day</option>
+                                    <option>Per Week</option>
+                                    <option>Per Month</option>
+                                    <option>Per Event</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Security Deposit (optional)</label>
+                            <input type="number" class="form-control" placeholder="e.g., 5000" min="0">
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="add-form-section">
+                        <h3><i class="fas fa-location-dot"></i> Location</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">City</label>
+                                <select class="form-control" required>
+                                    <option value="" disabled selected>Select City</option>
+                                    <option>Lahore</option>
+                                    <option>Karachi</option>
+                                    <option>Islamabad</option>
+                                    <option>Rawalpindi</option>
+                                    <option>Faisalabad</option>
+                                    <option>Multan</option>
+                                    <option>Peshawar</option>
+                                    <option>Quetta</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Area / Locality</label>
+                                <input type="text" class="form-control" placeholder="e.g., DHA Phase 5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photos -->
+                    <div class="add-form-section">
+                        <h3><i class="fas fa-images"></i> Photos</h3>
+                        <div class="upload-area" onclick="document.getElementById('photoInput').click();">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                            <p>Drag &amp; drop photos or <span>click to upload</span></p>
+                            <p style="margin-top:0.4rem; font-size:0.78rem;">PNG, JPG up to 10MB each. Max 6 photos.</p>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" multiple style="display:none;">
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="add-form-section">
+                        <h3><i class="fas fa-user"></i> Contact Info</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-control" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">WhatsApp Number</label>
+                                <input type="tel" class="form-control" placeholder="03XX-XXXXXXX" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:1.1rem; font-size:1rem;">
+                        <i class="fas fa-paper-plane"></i> Submit Listing
+                    </button>
+                    <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem;">Listings are reviewed within 24 hours before going live.</p>
+                </form>
+            </div>
+
+            <!-- Sidebar tips -->
+            <div class="add-sidebar">
+                <div class="earn-card">
+                    <h4>Earn While You Sleep</h4>
+                    <p>Owners on RentHub earn an average of <strong style="color:var(--primary-light);">Rs. 25,000</strong> per month renting idle items.</p>
+                </div>
+
+                <div class="tip-card">
+                    <h4><i class="fas fa-lightbulb"></i> Listing Tips</h4>
+                    <ul class="tip-list">
+                        <li>Use clear, bright photos from multiple angles</li>
+                        <li>Write a detailed description mentioning all accessories</li>
+                        <li>Set a competitive price by checking similar items</li>
+                        <li>Keep your WhatsApp response time under 1 hour</li>
+                        <li>Ask for a security deposit for valuable items</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <h4><i class="fas fa-shield-halved"></i> You Are Protected</h4>
+                    <ul class="tip-list">
+                        <li>All renters are ID-verified</li>
+                        <li>Damage deposit protection available</li>
+                        <li>24/7 RentHub support team</li>
+                        <li>Rating system keeps bad actors out</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <h4><i class="fas fa-circle-question"></i> Need Help?</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.6;">Our team is happy to assist you list your item.</p>
+                    <a href="contact.html" class="btn btn-outline" style="width:100%; text-align:center;">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer minimal -->
+    <footer class="premium-footer" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 RentHub Platform. All rights reserved.</p>
+                <p class="footer-love">Made with <i class="fas fa-heart" style="color:#ef4444;"></i> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="float-wrap">
+        <button class="float-btn float-top" id="backToTop" style="display:none;"><i class="fas fa-chevron-up"></i></button>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="home-premium.js"></script>
+</body>
+</html>

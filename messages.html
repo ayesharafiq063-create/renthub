@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | RentHub Professional</title>
+    <!-- Premium Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray" style="height: 100vh; overflow: hidden;">
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-main">
+                    <div class="logo-icon-wrapper">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    Rent<span>Hub</span>
+                </div>
+                <div class="logo-tagline">Why Buy When You Can Rent?</div>
+            </a>
+
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search gear, tools, electronics...">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="messages.html" class="nav-icon-link active"><i class="fas fa-comment-dots"></i></a>
+                <a href="bookings.html" class="nav-icon-link"><i class="fas fa-calendar-check"></i></a>
+                <a href="profile.html" class="nav-icon-link"><i class="fas fa-user-circle"></i></a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="height: calc(100vh - 120px); margin-top: 20px;">
+        <div class="card"
+            style="padding: 0; height: 100%; border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 380px 1fr; box-shadow: var(--shadow-xl);">
+
+            <!-- CONVERSATIONS LIST -->
+            <aside
+                style="background: white; border-right: 1.5px solid var(--border); display: flex; flex-direction: column;">
+                <div style="padding: 2.5rem; border-bottom: 1.5px solid var(--border);">
+                    <h1 style="font-size: 1.75rem; margin-bottom: 1.5rem;">Messages</h1>
+                    <div style="position: relative;">
+                        <i class="fas fa-search"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                        <input type="text" placeholder="Search chats..."
+                            style="width: 100%; padding: 0.85rem 1rem 0.85rem 2.8rem; border-radius: 12px; border: 1.5px solid var(--border); outline: none; background: var(--bg-soft);">
+                    </div>
+                </div>
+                <div style="flex: 1; overflow-y: auto;">
+                    <!-- Active Chat -->
+                    <div
+                        style="padding: 1.5rem 2.5rem; display: flex; gap: 1rem; align-items: center; background: #f0f7ff; border-left: 4px solid var(--primary); cursor: pointer; border-bottom: 1px solid var(--border);">
+                        <div style="position: relative;">
+                            <img src="https://i.pravatar.cc/150?u=hamza"
+                                style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover;">
+                            <span
+                                style="position: absolute; bottom: 3px; right: 3px; width: 12px; height: 12px; background: #10b981; border: 2px solid white; border-radius: 50%;"></span>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                <h3 style="font-size: 1.1rem; font-weight: 700;">Hamza Khan</h3>
+                                <span style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">Now</span>
+                            </div>
+                            <p
+                                style="font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600;">
+                                Is the camera available tomorrow?</p>
+                        </div>
+                    </div>
+                    <!-- Chat 2 -->
+                    <div style="padding: 1.5rem 2.5rem; display: flex; gap: 1rem; align-items: center; cursor: pointer; border-bottom: 1px solid var(--border); transition: 0.3s;"
+                        onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background='white'">
+                        <img src="https://i.pravatar.cc/150?u=sara"
+                            style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover;">
+                        <div style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                <h3 style="font-size: 1.1rem; font-weight: 600;">Sara Ahmed</h3>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">2h ago</span>
+                            </div>
+                            <p
+                                style="font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                Thanks for the tent! It was great.</p>
+                        </div>
+                    </div>
+                    <!-- Chat 3 -->
+                    <div style="padding: 1.5rem 2.5rem; display: flex; gap: 1rem; align-items: center; cursor: pointer; border-bottom: 1px solid var(--border); transition: 0.3s;"
+                        onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background='white'">
+                        <img src="https://i.pravatar.cc/150?u=ali"
+                            style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover;">
+                        <div style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                <h3 style="font-size: 1.1rem; font-weight: 600;">Ali Raza</h3>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Yesterday</span>
+                            </div>
+                            <p
+                                style="font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                I forgot my charger in the bag...</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CHAT WINDOW -->
+            <section style="display: flex; flex-direction: column; background: #fafafa;">
+                <!-- Chat Header -->
+                <header
+                    style="padding: 1.5rem 3rem; background: white; border-bottom: 1.5px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <img src="https://i.pravatar.cc/150?u=hamza"
+                            style="width: 45px; height: 45px; border-radius: 50%;">
+                        <div>
+                            <h3 style="font-size: 1.25rem;">Hamza Khan</h3>
+                            <span style="font-size: 0.8rem; color: #10b981; font-weight: 600;"><i class="fas fa-circle"
+                                    style="font-size: 0.5rem;"></i> Online</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1.5rem;">
+                        <button
+                            style="border: none; background: var(--bg-soft); width: 40px; height: 40px; border-radius: 10px; cursor: pointer; color: var(--text-main);"><i
+                                class="fas fa-phone"></i></button>
+                        <button
+                            style="border: none; background: var(--bg-soft); width: 40px; height: 40px; border-radius: 10px; cursor: pointer; color: var(--text-main);"><i
+                                class="fas fa-video"></i></button>
+                        <button
+                            style="border: none; background: var(--bg-soft); width: 40px; height: 40px; border-radius: 10px; cursor: pointer; color: var(--text-main);"><i
+                                class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </header>
+
+                <!-- Messages Area -->
+                <div
+                    style="flex: 1; padding: 3rem; overflow-y: auto; display: flex; flex-direction: column; gap: 2rem;">
+                    <div style="text-align: center; margin-bottom: 1rem;"><span
+                            style="background: white; padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; color: var(--text-muted); box-shadow: var(--shadow-sm);">Regarding:
+                            Sony Alpha A7 IV Rental</span></div>
+
+                    <!-- Renter Message -->
+                    <div style="align-self: flex-start; max-width: 60%;">
+                        <div
+                            style="background: white; padding: 1.5rem; border-radius: 4px 20px 20px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); font-size: 1rem; line-height: 1.6;">
+                            Hello Ayesha! I'm interested in renting your Sony Alpha camera for a project this weekend.
+                            Is it available for pickup on Friday morning?
+                        </div>
+                        <span
+                            style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem; display: block;">10:30
+                            AM</span>
+                    </div>
+
+                    <!-- Owner Message -->
+                    <div style="align-self: flex-end; max-width: 60%;">
+                        <div
+                            style="background: var(--primary); color: white; padding: 1.5rem; border-radius: 20px 4px 20px 20px; box-shadow: 0 4px 15px rgba(37,99,235,0.2); font-size: 1rem; line-height: 1.6;">
+                            Hi Hamza! Yes, it's currently available. Friday morning works perfect for me. I'm near G-11
+                            Markaz.
+                        </div>
+                        <span
+                            style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem; display: block; text-align: right;">10:35
+                            AM • Read</span>
+                    </div>
+
+                    <!-- Renter Message -->
+                    <div style="align-self: flex-start; max-width: 60%;">
+                        <div
+                            style="background: white; padding: 1.5rem; border-radius: 4px 20px 20px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); font-size: 1rem; line-height: 1.6;">
+                            Perfect. Does it come with an SD card and fully charged batteries? I'll need at least two
+                            for the shoot.
+                        </div>
+                        <span
+                            style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem; display: block;">10:45
+                            AM</span>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <footer style="padding: 2rem 3rem 2.5rem; background: white; border-top: 1.5px solid var(--border);">
+                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                        <button
+                            style="border: none; background: transparent; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;"><i
+                                class="far fa-image"></i></button>
+                        <button
+                            style="border: none; background: transparent; font-size: 1.25rem; color: var(--text-muted); cursor: pointer;"><i
+                                class="fas fa-paperclip"></i></button>
+                        <div style="flex: 1; position: relative;">
+                            <input type="text" placeholder="Type your message here..."
+                                style="width: 100%; padding: 1.2rem 1.5rem; border-radius: 16px; border: 1.5px solid var(--border); outline: none; font-size: 1rem; background: var(--bg-soft); transition: 0.3s;"
+                                onfocus="this.style.borderColor='var(--primary)'; this.style.background='white'">
+                        </div>
+                        <button class="btn btn-primary"
+                            style="height: 55px; width: 55px; border-radius: 50%; display: grid; place-items: center; padding: 0;"><i
+                                class="fas fa-paper-plane" style="font-size: 1.2rem;"></i></button>
+                    </div>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

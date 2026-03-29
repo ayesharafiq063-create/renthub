@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | RentHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-premium.css">
+    <style>
+        .contact-hero { background: var(--bg-elevated); border-bottom: 1px solid var(--bg-border); padding: 80px 0 60px; text-align: center; position: relative; overflow: hidden; }
+        .contact-hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at center 20%, rgba(13,148,136,0.14) 0%, transparent 65%); pointer-events:none; }
+        .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; padding: 4rem 0 6rem; align-items: start; }
+        .contact-form-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl); padding: 2.5rem; }
+        .contact-info-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 1.25rem; }
+        .contact-item { display: flex; gap: 1rem; margin-bottom: 1.75rem; align-items: flex-start; }
+        .contact-item:last-child { margin-bottom: 0; }
+        .ci-icon { width: 50px; height: 50px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+        .ci-icon.teal   { background: rgba(13,148,136,0.15); color: var(--primary-light); }
+        .ci-icon.amber  { background: rgba(245,158,11,0.12); color: #f59e0b; }
+        .ci-icon.indigo { background: rgba(99,102,241,0.12); color: #6366f1; }
+        .ci-body h4 { font-size: 0.9rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem; font-family: var(--font-display); }
+        .ci-body p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+        .cta-faq { background: linear-gradient(135deg, rgba(13,148,136,0.15), rgba(99,102,241,0.1)); border: 1px solid rgba(13,148,136,0.25); border-radius: var(--radius-lg); padding: 2rem; text-align: center; }
+        .cta-faq h3 { color: var(--text-main); font-family: var(--font-display); margin-bottom: 0.5rem; }
+        .cta-faq p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+        textarea.form-control { resize: vertical; min-height: 130px; }
+        @media(max-width:900px){ .contact-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrapper"><i class="fas fa-house-chimney"></i></div>
+                <div class="logo-text">
+                    <div class="logo-word"><span class="logo-word-rent">Rent</span><span class="logo-word-hub">Hub</span></div>
+                    <div class="logo-tagline">Why Buy When You Can Rent?</div>
+                </div>
+            </a>
+            <div class="nav-search"><i class="fas fa-search"></i><input type="text" placeholder="Search items to rent..."></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contact-hero">
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-tag reveal-up">Support</div>
+            <h1 class="section-title reveal-up delay-1">We're Here to <span class="gradient-text">Help</span></h1>
+            <p class="section-subtitle reveal-up delay-2" style="margin: 0 auto;">Got a question, feedback, or need help with a rental? Our team responds within 2 hours.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Form -->
+            <div class="contact-form-card">
+                <h2 style="font-size:1.35rem; font-family:var(--font-display); color:var(--text-main); margin-bottom:1.75rem;">Send Us a Message</h2>
+                <form onsubmit="event.preventDefault(); alert('Your message has been sent! We will reply within 2 hours.'); this.reset();">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" placeholder="Ali" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" placeholder="Khan" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <div style="position:relative;">
+                            <i class="fas fa-envelope" style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:0.85rem;"></i>
+                            <input type="email" class="form-control" placeholder="you@example.com" style="padding-left:2.75rem;" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <select class="form-control">
+                            <option>General Inquiry</option>
+                            <option>Rental Issue</option>
+                            <option>Listing Help</option>
+                            <option>Dispute Resolution</option>
+                            <option>Partnership</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" placeholder="How can we help you today?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:1rem; font-size:1rem;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Info -->
+            <div>
+                <div class="contact-info-card">
+                    <h3 style="font-size:1rem; font-weight:800; color:var(--text-main); margin-bottom:1.5rem; font-family:var(--font-display);">Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="ci-icon teal"><i class="fas fa-envelope"></i></div>
+                        <div class="ci-body">
+                            <h4>Email Us</h4>
+                            <p>support@renthub.pk<br>info@renthub.pk</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon amber"><i class="fas fa-phone"></i></div>
+                        <div class="ci-body">
+                            <h4>Call Us</h4>
+                            <p>+92 (300) 123-4567<br>+92 (321) 987-6543</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ci-icon indigo"><i class="fas fa-clock"></i></div>
+                        <div class="ci-body">
+                            <h4>Support Hours</h4>
+                            <p>Mon – Fri: 9:00 AM – 8:00 PM<br>Sat – Sun: 10:00 AM – 4:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item" style="margin-bottom:0;">
+                        <div class="ci-icon teal"><i class="fab fa-whatsapp"></i></div>
+                        <div class="ci-body">
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/923001234567" style="color:var(--primary-light); font-weight:600;">Chat instantly on WhatsApp</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-faq">
+                    <h3>Need Quick Answers?</h3>
+                    <p>Check our FAQ center for instant answers to the most common rental questions.</p>
+                    <a href="faq.html" class="btn btn-outline" style="width:100%; text-align:center;">Visit Help Center</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="premium-footer" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 RentHub Platform. All rights reserved.</p>
+                <p class="footer-love">Made with <i class="fas fa-heart" style="color:#ef4444;"></i> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="float-wrap">
+        <a href="https://wa.me/923001234567" target="_blank" class="float-btn float-wa"><i class="fab fa-whatsapp"></i></a>
+        <button class="float-btn float-top" id="backToTop" style="display:none;"><i class="fas fa-chevron-up"></i></button>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="home-premium.js"></script>
+</body>
+</html>

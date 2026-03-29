@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | RentHub Professional</title>
+    <!-- Premium Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-gray">
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-main">
+                    <div class="logo-icon-wrapper">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    Rent<span>Hub</span>
+                </div>
+                <div class="logo-tagline">Why Buy When You Can Rent?</div>
+            </a>
+
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search gear, tools, electronics...">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="add-item.html">List Item</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="profile.html" class="active" style="color: var(--primary);"><i class="fas fa-user-circle"
+                        style="font-size: 1.5rem;"></i></a>
+                <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container section-padding">
+        <div class="dashboard-wrapper"
+            style="display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: start;">
+
+            <!-- SIDEBAR NAVIGATION -->
+            <aside class="dashboard-sidebar">
+                <div class="card" style="padding: 2rem; border-radius: 20px; position: sticky; top: 110px;">
+                    <div class="profile-preview"
+                        style="text-align: center; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1.5px solid var(--border);">
+                        <div
+                            style="width: 100px; height: 100px; border-radius: 50%; background-image: url('https://i.pravatar.cc/150?u=ayesha'); background-size: cover; margin: 0 auto 1.5rem; border: 3px solid var(--primary); padding: 5px; background-clip: content-box;">
+                        </div>
+                        <h2 style="font-size: 1.25rem; margin-bottom: 0.25rem;">Ayesha Babar</h2>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);"><i class="fas fa-circle"
+                                style="color: #10b981; font-size: 0.5rem; vertical-align: middle;"></i> Verified
+                            Pro</span>
+                    </div>
+
+                    <nav class="dashboard-nav">
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 0.5rem;"><a href="#" class="tab-link active" data-tab="listings"
+                                    style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 12px; color: var(--primary); font-weight: 700; background: #f0f7ff;"><i
+                                        class="fas fa-list-ul"></i> My Listed Items</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="#" class="tab-link" data-tab="rentals"
+                                    style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 12px; color: var(--text-muted); transition: 0.3s;"><i
+                                        class="fas fa-hand-holding-heart"></i> My Rentals</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="#" class="tab-link" data-tab="earnings"
+                                    style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 12px; color: var(--text-muted); transition: 0.3s;"><i
+                                        class="fas fa-wallet"></i> Earnings</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="#" class="tab-link" data-tab="messages"
+                                    style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 12px; color: var(--text-muted); transition: 0.3s;"><i
+                                        class="fas fa-comment-dots"></i> Messages <span
+                                        style="background: var(--primary); color: white; border-radius: 20px; padding: 2px 8px; font-size: 0.7rem; margin-left: auto;">3</span></a>
+                            </li>
+                            <li><a href="#" class="tab-link" data-tab="settings"
+                                    style="display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 12px; color: var(--text-muted); transition: 0.3s;"><i
+                                        class="fas fa-cog"></i> Profile Settings</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT AREA -->
+            <div class="dashboard-content">
+
+                <!-- SECTION: LISTINGS -->
+                <div id="tab-listings" class="dashboard-section">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;">
+                        <h1 style="font-size: 2rem;">My Listed Items</h1>
+                        <a href="add-item.html" class="btn btn-primary"><i class="fas fa-plus"></i> List New Item</a>
+                    </div>
+                    <div class="items-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+                        <!-- Listing 1 -->
+                        <div class="card" style="padding: 0; overflow: hidden; border-radius: 20px;">
+                            <div
+                                style="height: 200px; background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=600'); background-size: cover; position: relative;">
+                                <span
+                                    style="position: absolute; top: 1rem; right: 1rem; background: #10b981; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">ACTIVE</span>
+                            </div>
+                            <div style="padding: 1.5rem;">
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Sony Alpha A7 IV Body</h3>
+                                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;"><i
+                                        class="fas fa-location-dot"></i> Islamabad, PK</p>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-weight: 800; font-size: 1.25rem;">$85<small
+                                            style="font-size: 0.7rem; font-weight: 500; color: var(--text-muted);">/day</small></span>
+                                    <button class="btn btn-outline btn-sm">Manage</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Listing 2 -->
+                        <div class="card" style="padding: 0; overflow: hidden; border-radius: 20px;">
+                            <div
+                                style="height: 200px; background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600'); background-size: cover; position: relative;">
+                                <span
+                                    style="position: absolute; top: 1rem; right: 1rem; background: #10b981; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">ACTIVE</span>
+                            </div>
+                            <div style="padding: 1.5rem;">
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Advanced Web Dev Hardcover</h3>
+                                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;"><i
+                                        class="fas fa-location-dot"></i> Lahore, PK</p>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-weight: 800; font-size: 1.25rem;">$12<small
+                                            style="font-size: 0.7rem; font-weight: 500; color: var(--text-muted);">/day</small></span>
+                                    <button class="btn btn-outline btn-sm">Manage</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: RENTALS -->
+                <div id="tab-rentals" class="dashboard-section" style="display: none;">
+                    <h1 style="font-size: 2rem; margin-bottom: 2.5rem;">My Active Rentals</h1>
+                    <div class="card" style="padding: 2.5rem; border-radius: 20px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr
+                                    style="text-align: left; border-bottom: 1.5px solid var(--border); color: var(--text-muted); font-size: 0.85rem;">
+                                    <th style="padding-bottom: 1.5rem;">ITEM</th>
+                                    <th style="padding-bottom: 1.5rem;">OWNER</th>
+                                    <th style="padding-bottom: 1.5rem;">DUE DATE</th>
+                                    <th style="padding-bottom: 1.5rem;">STATUS</th>
+                                    <th style="padding-bottom: 1.5rem; text-align: right;">ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 1.5rem 0;">
+                                        <div style="display: flex; align-items: center; gap: 1rem;">
+                                            <div
+                                                style="width: 50px; height: 50px; border-radius: 8px; background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=200'); background-size: cover;">
+                                            </div>
+                                            <span style="font-weight: 600;">Nintendo Switch OLED</span>
+                                        </div>
+                                    </td>
+                                    <td style="padding: 1.5rem 0;">Hamza Khan</td>
+                                    <td style="padding: 1.5rem 0; color: #ef4444;">In 2 Days</td>
+                                    <td style="padding: 1.5rem 0;"><span
+                                            style="color: #2563eb; font-weight: 700;">Rented</span></td>
+                                    <td style="padding: 1.5rem 0; text-align: right;"><button
+                                            class="btn btn-outline btn-sm">Return</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SECTION: EARNINGS -->
+                <div id="tab-earnings" class="dashboard-section" style="display: none;">
+                    <h1 style="font-size: 2rem; margin-bottom: 2.5rem;">Earnings Overview</h1>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem;">
+                        <div class="card"
+                            style="padding: 2.5rem; border-radius: 20px; background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color: white;">
+                            <span style="font-size: 0.9rem; opacity: 0.8;">Total Balance</span>
+                            <h2 style="font-size: 2.5rem; margin-top: 0.5rem;">$1,420.50</h2>
+                        </div>
+                        <div class="card" style="padding: 2.5rem; border-radius: 20px;">
+                            <span style="font-size: 0.9rem; color: var(--text-muted);">Last 30 Days</span>
+                            <h2 style="font-size: 2rem; margin-top: 0.5rem; color: #10b981;">+$340.00</h2>
+                        </div>
+                        <div class="card" style="padding: 2.5rem; border-radius: 20px;">
+                            <span style="font-size: 0.9rem; color: var(--text-muted);">Pending Payout</span>
+                            <h2 style="font-size: 2rem; margin-top: 0.5rem; color: #f59e0b;">$125.00</h2>
+                        </div>
+                    </div>
+                    <div class="card" style="padding: 3rem; border-radius: 20px;">
+                        <h3 style="margin-bottom: 2rem;">Recent Transactions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
+                                <div>
+                                    <p style="font-weight: 700; margin-bottom: 0.25rem;">Sony Camera Rental - 3 Days</p>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);">March 2, 2026</span>
+                                </div>
+                                <span style="font-weight: 800; color: #10b981;">+$255.00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <p style="font-weight: 700; margin-bottom: 0.25rem;">Camping Tent Rental - 2 Days
+                                    </p>
+                                    <span style="font-size: 0.85rem; color: var(--text-muted);">Feb 28, 2026</span>
+                                </div>
+                                <span style="font-weight: 800; color: #10b981;">+$90.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: MESSAGES -->
+                <div id="tab-messages" class="dashboard-section" style="display: none;">
+                    <h1 style="font-size: 2rem; margin-bottom: 2.5rem;">Messages</h1>
+                    <div class="card"
+                        style="padding: 0; overflow: hidden; border-radius: 20px; display: grid; grid-template-columns: 350px 1fr; height: 600px;">
+                        <div class="chat-sidebar" style="border-right: 1.5px solid var(--border); overflow-y: auto;">
+                            <!-- Chat 1 -->
+                            <div
+                                style="padding: 2rem; border-bottom: 1.5px solid var(--border); background: #f0f7ff; cursor: pointer; display: flex; gap: 1rem; align-items: center;">
+                                <img src="https://i.pravatar.cc/150?u=hamza"
+                                    style="width: 50px; height: 50px; border-radius: 50%;">
+                                <div style="flex: 1;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                        <h4 style="font-size: 1rem;">Hamza Khan</h4>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">10:45 AM</span>
+                                    </div>
+                                    <p
+                                        style="font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600;">
+                                        Is the camera available tomorrow?</p>
+                                </div>
+                            </div>
+                            <!-- Chat 2 -->
+                            <div
+                                style="padding: 2rem; border-bottom: 1.5px solid var(--border); cursor: pointer; display: flex; gap: 1rem; align-items: center;">
+                                <img src="https://i.pravatar.cc/150?u=sara"
+                                    style="width: 50px; height: 50px; border-radius: 50%;">
+                                <div style="flex: 1;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                        <h4 style="font-size: 1rem;">Sara Ahmed</h4>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Yesterday</span>
+                                    </div>
+                                    <p
+                                        style="font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                        Thanks for the tent! It was great.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-main" style="display: flex; flex-direction: column;">
+                            <div class="chat-header"
+                                style="padding: 1.5rem 2rem; border-bottom: 1.5px solid var(--border); display: flex; align-items: center; gap: 1rem;">
+                                <img src="https://i.pravatar.cc/150?u=hamza"
+                                    style="width: 40px; height: 40px; border-radius: 50%;">
+                                <h3 style="font-size: 1.1rem;">Hamza Khan</h3>
+                            </div>
+                            <div class="chat-messages"
+                                style="flex: 1; padding: 2rem; background: #fafafa; overflow-y: auto;">
+                                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                                    <div
+                                        style="align-self: flex-start; max-width: 70%; background: white; padding: 1.25rem; border-radius: 12px; box-shadow: var(--shadow-sm);">
+                                        Hello! I'm interested in renting your Sony Alpha camera for a project this
+                                        weekend.</div>
+                                    <div
+                                        style="align-self: flex-end; max-width: 70%; background: var(--primary); color: white; padding: 1.25rem; border-radius: 12px; box-shadow: var(--shadow-sm);">
+                                        Hi Hamza! Yes, it's currently available. Would you like to pick it up in
+                                        Islamabad?</div>
+                                    <div
+                                        style="align-self: flex-start; max-width: 70%; background: white; padding: 1.25rem; border-radius: 12px; box-shadow: var(--shadow-sm);">
+                                        Perfect. Does it come with an SD card?</div>
+                                </div>
+                            </div>
+                            <div class="chat-input"
+                                style="padding: 1.5rem 2rem; border-top: 1.5px solid var(--border);">
+                                <div style="display: flex; gap: 1rem;">
+                                    <input type="text" placeholder="Type your message..."
+                                        style="flex: 1; padding: 1rem; border-radius: 12px; border: 1.5px solid var(--border); outline: none;">
+                                    <button class="btn btn-primary" style="padding: 0 2rem;"><i
+                                            class="fas fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: SETTINGS -->
+                <div id="tab-settings" class="dashboard-section" style="display: none;">
+                    <h1 style="font-size: 2rem; margin-bottom: 2.5rem;">Profile Settings</h1>
+                    <div class="card" style="padding: 4rem; border-radius: 20px;">
+                        <form style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div
+                                style="grid-column: 1 / -1; display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem;">
+                                <img src="https://i.pravatar.cc/150?u=ayesha"
+                                    style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--primary);">
+                                <button type="button" class="btn btn-outline btn-sm">Change Photo</button>
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 700; margin-bottom: 0.75rem;">Full
+                                    Name</label>
+                                <input type="text" value="Ayesha Babar"
+                                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1.5px solid var(--border); outline: none;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 700; margin-bottom: 0.75rem;">Email
+                                    Address</label>
+                                <input type="email" value="ayesha@example.com"
+                                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1.5px solid var(--border); outline: none;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 700; margin-bottom: 0.75rem;">Phone
+                                    Number</label>
+                                <input type="text" value="+92 312 3456781"
+                                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1.5px solid var(--border); outline: none;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-weight: 700; margin-bottom: 0.75rem;">City</label>
+                                <input type="text" value="Islamabad"
+                                    style="width: 100%; padding: 1rem; border-radius: 12px; border: 1.5px solid var(--border); outline: none;">
+                            </div>
+                            <div style="grid-column: 1 / -1; margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary" style="padding: 1.25rem 3rem;">Save
+                                    Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2026 RentHub Platform Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Tab Switching Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-link');
+            const sections = document.querySelectorAll('.dashboard-section');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+
+                    // Update Tabs UI
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.style.color = 'var(--text-muted)';
+                        t.style.fontWeight = '400';
+                        t.style.background = 'transparent';
+                    });
+                    tab.classList.add('active');
+                    tab.style.color = 'var(--primary)';
+                    tab.style.fontWeight = '700';
+                    tab.style.background = '#f0f7ff';
+
+                    // Switch Sections
+                    const target = tab.getAttribute('data-tab');
+                    sections.forEach(s => s.style.display = 'none');
+                    document.getElementById('tab-' + target).style.display = 'block';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
